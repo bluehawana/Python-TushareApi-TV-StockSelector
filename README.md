@@ -1,122 +1,61 @@
-# 🚀 Shannon Stock Analyzer
+# Shannon Stock Analyzer
 
 [![Python Version](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 
-> **Find the Next Shannon** - A professional Chinese A-share technical analysis system combining MCDX chip distribution, Ichimoku Cloud breakout detection, and volume analysis to automatically scan 5000+ stocks.
+A personal research tool for Chinese A-share technical analysis. It downloads daily prices from Tushare and scores 5000+ stocks with three signals: MCDX chip distribution (a Python port of the TradingView Pine Script indicator), Ichimoku Cloud breakouts and volume surges. It is a screening aid for study, not investment advice.
 
-## 💡 The Inspiration
+## Background
 
-### The Shannon Story
+The project started from studying the 2024 rally of Shannon (300475). Looking back at its chart, several technical signals appeared together before the move: a high MCDX profit-chip ratio, a volume surge of about 3x, consecutive daily gains and a low share of locked chips. The question was whether that combination can be found systematically across the whole market, which is too large to screen by hand. Past patterns do not predict future prices; the tool only shows which stocks currently look similar.
 
-In 2024, a stock named Shannon (300475) achieved something extraordinary: **it surged from ¥30 to ¥180 in just 3 months** - a remarkable **6x gain (500% return)**. This wasn't luck. It was the perfect convergence of multiple technical indicators:
+## Scoring method
 
-- **MCDX Golden Cross**: Profit Chips reached 100%, SMA PC at 86.65%
-- **Volume Explosion**: Trading volume surged 3.0x from normal levels
-- **Price Breakout**: Strong consecutive daily gains
-- **Chip Lock**: Locked Chips < 15%, indicating high concentration
-
-This case made me realize: **If we could identify this pattern early, we could catch the next Shannon!**
-
-### From Inspiration to Implementation
-
-I started thinking: How can we systematically find these opportunities?
-
-1. **MCDX Analysis** - Chip distribution is key, but one indicator isn't enough
-2. **Ichimoku Cloud** - Need to confirm trend and breakout signals
-3. **Volume** - Must have capital flow to drive the move
-4. **Automation** - Manually screening 5000 stocks is impractical
-
-Thus, Shannon Stock Analyzer was born.
-
-## 🎯 Core Philosophy
-
-### Triple Technical Analysis Framework
-
-We don't rely on a single indicator. Instead, we built a **triple verification system**:
+Each stock gets up to 100 points from four groups of signals, plus a bonus when they occur together:
 
 ```
 Shannon Pattern = MCDX Golden Cross + Ichimoku Breakout + Volume Surge
 ```
 
-#### 1️⃣ MCDX (Market Chip Distribution X) - 40 Points
+#### 1. MCDX (Market Chip Distribution X) - 40 Points
 
-**Chip distribution analysis** revealing institutional behavior:
+Chip distribution analysis:
 
 - Profit Chips >= 80% - Most chips are profitable
 - SMA PC >= 85% - Trend confirmation
 - Locked Chips < 15% - Active chip movement
 
-#### 2️⃣ Ichimoku Cloud - 30 Points
+#### 2. Ichimoku Cloud - 30 Points
 
-**Ichimoku Kinko Hyo**, Japan's most powerful technical indicator:
+Ichimoku Kinko Hyo:
 
-- Price breaks above cloud - Trend reversal
-- Cloud turns bullish (green) - Support confirmed
+- Price breaks above the cloud
+- Cloud turns bullish (green)
 - Tenkan > Kijun - Short-term stronger than long-term
 
-> 💡 **Key Signal**: When price breaks above the cloud AND the cloud turns bullish, steep rallies typically follow!
+#### 3. Volume Analysis - 20 Points
 
-#### 3️⃣ Volume Analysis - 20 Points
+Capital flow:
 
-**Capital flow** validation:
+- Volume ratio >= 2.5x
+- Sustained for 2+ days
 
-- Volume ratio >= 2.5x - Massive capital inflow
-- Sustained 2+ days - Not a flash in the pan
+#### 4. Price Confirmation - 10 Points
 
-#### 4️⃣ Price Confirmation - 10 Points
-
-**Gain verification**:
+Recent gains:
 
 - 5-day gain >= 5%
 - 10-day gain >= 10%
 
-### Scoring System
+### Score bands
 
-| Score  | Rating                     | Description                                            |
-| ------ | -------------------------- | ------------------------------------------------------ |
-| 80-100 | 🔥🔥🔥 Super Signal        | Extremely close to Shannon pattern, highly recommended |
-| 60-79  | 🔥🔥 Strong Recommendation | Clear characteristics, worth close attention           |
-| 40-59  | 🔥 Worth Watching          | Potential, needs continued observation                 |
+| Score  | Band            | Meaning                              |
+| ------ | --------------- | ------------------------------------ |
+| 80-100 | Super signal    | Matches most of the pattern criteria |
+| 60-79  | Strong          | Matches several criteria             |
+| 40-59  | Watch           | Matches some criteria                |
 
-## 🎉 Success Stories
-
-### Rongbai Technology (688005) - 88 Points 🏆
-
-Our system successfully identified Rongbai Technology with an 88-point score (Super Signal):
-
-```
-✅ Ichimoku Strong Bullish: Price broke above cloud, cloud turned bullish
-✅ MCDX Golden Cross: PC 95.3%, SMA PC 59.5%
-✅ Volume Surge: 2.50x
-✅ Price Gain: +19.8% (5-day)
-```
-
-**This is exactly the Shannon pattern we're looking for!**
-
-### Other Strong Recommendations
-
-1. **Enjie Technology (002812)** - 78 Points
-
-   - Ichimoku strong bullish ✅
-   - PC 89.9%, SMA PC 88.1% ✅
-   - Waiting for volume surge
-
-2. **Tianqi Lithium (002466)** - 76 Points
-
-   - Ichimoku strong bullish ✅
-   - PC 95.1% ✅
-   - Waiting for volume surge
-
-3. **Ganfeng Lithium (002460)** - 70 Points
-   - Ichimoku strong bullish ✅
-   - MCDX excellent ✅
-   - Waiting for volume surge
-
-**Discovery**: Top 4 are all lithium battery sector stocks, indicating sector momentum!
-
-## 🚀 Quick Start
+## Quick start
 
 ### Installation
 
@@ -133,23 +72,18 @@ cp .env.example .env
 # Edit .env and add your Tushare Token
 ```
 
-### One-Click Execution
+### Run a full scan
 
 ```bash
-# Windows
-run_scan.bat
+# Windows: download data and scan in one step
+batch\run_scan.bat
 
-# Linux/Mac
-python scripts/find_all_shannon.py
+# Linux/macOS
+python scripts/download/download_all_stocks.py   # full market, 180 days, into data/tushare
+python scripts/find_all_shannon.py               # score all stocks, CSV files into results/
 ```
 
-That's it! The system will automatically:
-
-1. Download full market data (5000+ stocks, 180 days)
-2. Apply Shannon triple analysis
-3. Export results to `results/` folder
-
-## 📊 Usage Examples
+## Usage examples
 
 ### Full Market Scan
 
@@ -162,7 +96,7 @@ finder = AllMarketShannonFinder("data/tushare")
 # Scan full market
 results = finder.scan_all_stocks()
 
-# View super signals
+# Stocks with a score of 80 or more
 super_signals = results[results['total_score'] >= 80]
 print(super_signals)
 ```
@@ -192,7 +126,7 @@ print(f"Strong Bullish: {ichimoku_result.strong_bullish}")
 
 More examples in [examples/basic_usage.py](examples/basic_usage.py)
 
-## 🏗️ Project Architecture
+## Project structure
 
 ```
 shannon-stock-analyzer/
@@ -205,7 +139,7 @@ shannon-stock-analyzer/
 │   └── data/              # Data loaders
 │
 ├── scripts/               # Analysis scripts
-│   ├── find_all_shannon.py          # Full market scan ⭐
+│   ├── find_all_shannon.py          # Full market scan
 │   ├── find_shannon_with_ichimoku.py # 24-stock analysis
 │   └── download/                    # Data download
 │
@@ -215,11 +149,11 @@ shannon-stock-analyzer/
 └── examples/              # Example code
 ```
 
-## 🔧 Technical Implementation
+## Implementation notes
 
 ### MCDX Calculator
 
-Complete Python port of the Pine Script MCDX indicator:
+Python port of the TradingView Pine Script MCDX indicator:
 
 ```python
 class MCDXCalculator:
@@ -242,7 +176,6 @@ Full implementation of Ichimoku Kinko Hyo's 5 lines and cloud:
 class IchimokuCalculator:
     """
     Ichimoku Cloud Calculator
-    Ichimoku Kinko Hyo - Japan's most powerful technical indicator
     """
 
     def calculate(self, df: pd.DataFrame) -> IchimokuResult:
@@ -254,9 +187,9 @@ class IchimokuCalculator:
         # Identify cloud breakouts and strong bullish signals
 ```
 
-### Intelligent Scoring
+### Scoring
 
-Comprehensive scoring across three dimensions:
+Simplified version of the scoring in `scripts/find_all_shannon.py`:
 
 ```python
 def calculate_shannon_score(mcdx, ichimoku, volume, price):
@@ -284,22 +217,22 @@ def calculate_shannon_score(mcdx, ichimoku, volume, price):
     return score
 ```
 
-## 📈 Data Sources
+## Data sources
 
 - **Tushare** - Chinese A-share data (Token required)
 - **Supported Markets**: Shanghai Stock Exchange + Shenzhen Stock Exchange
 - **Coverage**: Main Board, ChiNext, STAR Market
 - **Historical Data**: 180 days (configurable)
 
-## 🎯 Use Cases
+## Use cases
 
 ### 1. Daily Monitoring
 
-Run daily scans to find new Shannon candidates
+Run daily scans to see which stocks currently match the criteria.
 
 ### 2. Sector Analysis
 
-System automatically tracks industry distribution to discover hot sectors
+The scan reads each stock's industry from Tushare and also exports a separate file of technology-sector matches.
 
 ### 3. Scheduled Tasks
 
@@ -309,11 +242,11 @@ Set to run at 22:00 (avoiding API limits):
 python tools/schedule_scan.py --time 22:00
 ```
 
-### 4. Quantitative Strategy
+### 4. Research input
 
-Use as a signal source for quantitative trading strategies
+Use the CSV output as one input for further research.
 
-## 📚 Documentation
+## Documentation
 
 - [Quick Start](QUICKSTART.md) - Get started in 5 minutes
 - [Complete Guide](docs/ULTIMATE_SCAN_GUIDE.md) - Detailed usage
@@ -321,9 +254,9 @@ Use as a signal source for quantitative trading strategies
 - [Ichimoku Analysis](docs/ICHIMOKU_RESULTS.md) - Cloud breakout analysis
 - [Contributing Guide](CONTRIBUTING.md) - How to contribute
 
-## 🤝 Contributing
+## Contributing
 
-This project is open source and welcomes contributions from everyone!
+Contributions are welcome.
 
 ### How to Contribute
 
@@ -333,35 +266,21 @@ This project is open source and welcomes contributions from everyone!
 4. Push to the branch (`git push origin feature/AmazingFeature`)
 5. Create a Pull Request
 
-### Contribution Ideas
+### Contribution ideas
 
-- 🔧 Add new technical indicators
-- 📊 Improve scoring algorithms
-- 🌐 Support more data sources
-- 📱 Develop web interface
-- 📖 Enhance documentation
-- 🐛 Fix bugs
+- Add new technical indicators
+- Improve the scoring
+- Support more data sources
+- Build a web interface
+- Improve the documentation
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
-### Inspiration
+- **TradingView** - original MCDX indicator
+- **Tushare** - market data
+- **pandas** and **NumPy** - data processing
 
-- **Shannon (300475)** - The stock that inspired this entire project (¥30 → ¥180 in 3 months)
-- **TradingView** - Original MCDX indicator implementation
-- **Ichimoku Kinko Hyo** - Wisdom from Japanese technical analysis masters
-
-### Technology Stack
-
-- **Python** - Powerful data analysis capabilities
-- **pandas** - Data processing
-- **Tushare** - Data source
-- **NumPy** - Numerical computing
-
-### Community
-
-Thanks to all users who use and provide feedback!
-
-## ⚠️ Disclaimer
+## Disclaimer
 
 **Important Notice**:
 
@@ -374,27 +293,11 @@ Thanks to all users who use and provide feedback!
 
 **Users assume all risks from investment decisions made using this tool.**
 
-## 📄 License
+## License
 
 This project is open source under the [MIT License](LICENSE).
 
-## 📞 Contact
+## Contact
 
 - **Issues**: [GitHub Issues](https://github.com/bluehawana/Python-TushareApi-TV-StockSelector/issues)
 - **Discussions**: [GitHub Discussions](https://github.com/bluehawana/Python-TushareApi-TV-StockSelector/discussions)
-
-## 🌟 Star History
-
-If this project helps you, please give us a ⭐️!
-
----
-
-<div align="center">
-
-**🚀 Find the Next Shannon!**
-
-Made with ❤️ by the Shannon Stock Analyzer Team
-
-[Quick Start](QUICKSTART.md) · [Documentation](docs/) · [Examples](examples/) · [Contributing](CONTRIBUTING.md)
-
-</div>
